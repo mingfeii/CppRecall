@@ -1,0 +1,43 @@
+.library-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 13px 0 5px; border-top: 1px solid var(--line); margin: 15px 0 0; }
+.library-tools button, .soft-button, .primary-button, .danger-button { border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; font-size: 12px; color: var(--text); background: var(--bg); white-space: nowrap; }
+.library-tools button:hover, .soft-button:hover { background: var(--tag); }
+.library-tools button:disabled, .primary-button:disabled, .soft-button:disabled, .danger-button:disabled, .modal-close:disabled { opacity: .5; cursor: default; }
+.primary-button { color: white; border-color: #275a9f; background: #275a9f; font-weight: 650; }
+.primary-button:hover:not(:disabled) { background: #356bad; }
+.danger-button { background: #b8403d; color: white; border-color: #b8403d; }
+.library-notice { padding: 8px 18px; background: var(--active); color: var(--accent); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: none; font-size: 12px; }
+.library-notice.error-notice { color: #b8403d; background: var(--side); }
+[data-theme=dark] .library-notice.error-notice { color: #ffa39c; }
+.library-notice button { border: 1px solid var(--line); border-radius: 4px; padding: 3px 7px; flex: none; }
+.personal-heading { display: flex; justify-content: space-between; align-items: center; gap: 5px; }
+.personal-heading h2 { margin: 0 0 4px; }
+.personal-heading .primary-button { padding: 5px 7px; }
+.article-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.article-title { flex-wrap: wrap; }
+.article-title h1 { flex: 1 1 210px; min-width: 0; }
+.article-tools button { white-space: nowrap; }
+.result-meta .personal-label { color: var(--accent); font-weight: 650; }
+.code-actions { display: flex; align-items: center; gap: 6px; }
+.snippet-notes { white-space: pre-wrap; line-height: 1.65; color: var(--text); overflow-wrap: anywhere; margin-top: 12px; }
+.personal-modal { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 12px; width: min(92vw, 500px); max-height: 92dvh; padding: 0; box-shadow: 0 18px 65px #0005; overflow: auto; }
+.personal-modal.modal-wide { width: min(94vw, 820px); }
+.personal-modal::backdrop { background: #101a2b86; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-bottom: 1px solid var(--line); gap: 10px; }
+.modal-header h2 { font-size: 17px; margin: 0; }
+.modal-close { font-size: 23px; color: var(--muted); padding: 0 5px; }
+.editor-form, .modal-content { padding: 16px 20px 20px; }
+.editor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+.editor-grid label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--muted); min-width: 0; }
+.editor-grid input, .editor-grid select, .editor-grid textarea, .markdown-editor { color: var(--text); border: 1px solid var(--line); border-radius: 6px; background: var(--side); padding: 8px 10px; width: 100%; font: inherit; }
+.editor-grid .editor-wide { grid-column: 1 / -1; }
+.editor-grid textarea, .markdown-editor { resize: vertical; min-height: 70px; }
+.markdown-editor { font: 13px/1.65 Consolas, "Microsoft YaHei UI", monospace !important; tab-size: 4; }
+.editor-body-header { display: flex; justify-content: space-between; align-items: center; margin: 15px 0 7px; font-size: 13px; }
+.editor-preview { border: 1px solid var(--line); border-radius: 6px; padding: 10px 13px; min-height: 150px; max-height: 310px; overflow: auto; }
+.editor-preview h2:first-child { margin-top: 0; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 16px; }
+.editor-error { border: 1px solid #b8403d; color: #b8403d; padding: 8px 10px; margin: 10px 0 0; border-radius: 6px; overflow-wrap: anywhere; font-size: 12px; }
+[data-theme=dark] .editor-error { color: #ff9d91; }
+.import-summary { background: var(--side); padding: 12px; border-radius: 6px; margin: 12px 0; line-height: 1.7; }
+.import-skipped { max-height: 150px; overflow: auto; color: var(--muted); font-size: 12px; margin: 8px 0; }
+@media (max-width: 780px) { .article-title { flex-wrap: wrap; } .library-tools button { padding: 5px 4px; } }

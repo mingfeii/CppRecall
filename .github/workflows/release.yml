@@ -1,0 +1,54 @@
+name: Release Windows desktop and knowledge pack
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Verify release versions
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $tauri = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          $cargo = [regex]::Match((Get-Content src-tauri/Cargo.toml -Raw), '(?m)^version\s*=\s*"([^"]+)"').Groups[1].Value
+          if ($env:GITHUB_REF_NAME -ne "v$version" -or $version -ne $tauri -or $version -ne $cargo) {
+            throw 'Release tag and project versions do not match.'
+          }
+      - run: npm ci
+      - run: npm test
+      - run: cargo test --locked --manifest-path src-tauri/Cargo.toml
+      - name: Build Windows NSIS installer
+        run: npm run tauri -- build --bundles nsis
+      - name: Export standalone knowledge pack
+        run: npm run pack:knowledge
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $installers = @(Get-ChildItem src-tauri/target/release/bundle/nsis -Filter '*.exe' -File)
+          $packs = @(Get-ChildItem artifacts -Filter 'cpprecall-core-*.zip' -File)
+          if ($installers.Count -ne 1 -or $packs.Count -ne 1) { throw 'Expected one installer and one knowledge ZIP.' }
+          $assets = @($installers[0].FullName, $packs[0].FullName)
+          gh release create $env:GITHUB_REF_NAME @assets --verify-tag --title "CppRecall $env:GITHUB_REF_NAME" --generate-notes
+          if ($LASTEXITCODE -ne 0) { throw 'GitHub release creation failed.' }
