@@ -213,7 +213,7 @@ export default function App() {
           <div className="nav-section-label category-label">分类</div>
           {categories.map(navItem)}
         </nav>
-        <div className="sidebar-footer"><span className="offline-dot"/>离线知识库<span className="version">v0.3.1</span></div>
+        <div className="sidebar-footer"><span className="offline-dot"/>离线知识库<span className="version">v0.3.2</span></div>
       </aside>
       <section className="results" aria-label="条目列表">
         <div className="results-heading personal-heading"><div><h2>{filter}</h2><span>{isSnippet ? `${visibleSnippets.length} 个片段` : `${visible.length} 个条目`}</span></div><button className="primary-button" disabled={!ready} onClick={() => isSnippet ? newSnippet() : newEntry()}>+ 新建</button></div>

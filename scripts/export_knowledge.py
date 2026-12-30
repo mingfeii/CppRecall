@@ -66,7 +66,7 @@ def export(version: str, destination: Path) -> int:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", default="0.1.0", help="Content version, independent of the app version")
+    parser.add_argument("--version", default="0.1.1", help="Content version, independent of the app version")
     args = parser.parse_args()
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", args.version):
         parser.error("--version must be MAJOR.MINOR.PATCH")

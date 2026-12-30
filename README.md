@@ -72,6 +72,10 @@
 | 数值计算 | 8 |
 | 工程实践 | 15 |
 
+### v0.3.2（独立内容包 0.1.1）
+
+RAII 与对象生命周期条目扩充为 10 个主题和 7 个可编译的 C++11 示例，包括析构顺序、独占所有权、文件及锁管理、SDK 句柄封装、构造失败和 DMA 资源生命周期。知识条目总数保持 156，已有 RAII 条目 ID 不变，收藏与关联关系保留。
+
 知识包可以单独导出（不包含个人数据或可执行程序）：
 
 ```powershell
@@ -80,7 +84,7 @@ npm.cmd run pack:knowledge
 npm.cmd run pack:knowledge -- --version 0.2.0
 ```
 
-输出位于 `artifacts/cpprecall-core-zh-cn-0.1.0.zip`。软件当前仍读取内置知识库；ZIP 的安装、切换和更新接口计划后续开发，见 [知识包格式与加载器规划](docs/KnowledgePack.md)。
+输出位于 `artifacts/cpprecall-core-zh-cn-0.1.1.zip`。软件当前仍读取内置知识库；ZIP 的安装、切换和更新接口计划后续开发，见 [知识包格式与加载器规划](docs/KnowledgePack.md)。
 
 ## 开发环境
 

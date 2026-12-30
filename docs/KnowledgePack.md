@@ -4,7 +4,7 @@
 
 ## 当前导出
 
-- `npm.cmd run pack:knowledge` 导出 `artifacts/cpprecall-core-zh-cn-0.1.0.zip`。
+- `npm.cmd run pack:knowledge` 导出 `artifacts/cpprecall-core-zh-cn-0.1.1.zip`（RAII 专题扩充版）。
 - 自定义内容版本：`npm.cmd run pack:knowledge -- --version 0.2.0`。
 - 导出前使用 `npm.cmd test` 验证条目元数据及关联关系，使用 `npm.cmd run test:cpp` 验证 C++ 示例。
 - 软件版本与知识库版本独立；`schema_version` 只在数据格式发生不兼容改变时升级。
